@@ -1,16 +1,18 @@
 [Unit]
-Description=max_tg_gateway — шлюз Telegram <-> MAX
+Description=Шлюз Telegram ↔ MAX
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-# Пути и пользователя необходимо привести к своей установке.
+# Пути и пользователь должны соответствовать установке.
 User=max_tg_gateway
 WorkingDirectory=/opt/max_tg_gateway
-ExecStart=/opt/max_tg_gateway/.venv/bin/python /opt/max_tg_gateway/main.py
+ExecStart=/opt/max_tg_gateway/max_tg_gateway -config /opt/max_tg_gateway/ini.toml
 Restart=on-failure
 RestartSec=5
+TimeoutStopSec=15
+UMask=0077
 
 [Install]
 WantedBy=multi-user.target

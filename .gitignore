@@ -1,24 +1,19 @@
-# Локальная конфигурация с секретами (токены Telegram/MAX)
+# Локальная конфигурация с токенами
 ini.toml
 
-# Рабочее состояние (соответствия mid MAX -> сообщения Telegram)
+# Состояние и временные файлы
 state.json
+.store-*
 
-# Артефакты сборки
+# Артефакты сборки и проверок
 build/
 dist/
-*.spec
+/max_tg_gateway
+*.test
+coverage.out
 
-# Кэш и байт-код Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.eggs/
-
-# Виртуальные окружения
+# Старое окружение Python
 .venv/
 venv/
-env/
-
-# Служебное
-.pytest_cache/
+__pycache__/
+*.py[cod]
